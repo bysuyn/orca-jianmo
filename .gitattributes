@@ -1,12 +1,4 @@
-* text=auto
-
-*.js text
-*.css text
-*.html text
-*.json text
-*.md text
-*.svg text
-*.txt text
+* text=auto eol=lf
 
 *.png binary
 *.jpg binary
