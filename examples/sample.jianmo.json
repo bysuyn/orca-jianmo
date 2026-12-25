@@ -1,0 +1,42 @@
+{
+  "format": "jianmo/1",
+  "digest": "039a550a9f656987234f7abe834f33f069961d78c797cb7e8f1c33b716f3524e",
+  "ranges": [
+    {
+      "pos": 0,
+      "len": 4,
+      "attrs": {
+        "bold": true,
+        "size": "16pt"
+      }
+    },
+    {
+      "pos": 14,
+      "len": 3,
+      "attrs": {
+        "color": "#2563eb"
+      }
+    },
+    {
+      "pos": 26,
+      "len": 4,
+      "attrs": {
+        "color": "#dc2626"
+      }
+    },
+    {
+      "pos": 31,
+      "len": 4,
+      "attrs": {
+        "background": "#fef08a"
+      }
+    }
+  ],
+  "notes": [
+    {
+      "start": 11,
+      "quote": "演示",
+      "note": "示例批注：可在此处补充修改意见。"
+    }
+  ]
+}

@@ -1,0 +1,41 @@
+{
+  "manifestVersion": 2,
+  "id": "clean-txt-reader",
+  "name": "笺墨 · Orca Jianmo",
+  "version": "1.8.9",
+  "description": "TXT 写稿、标注与 Word 导出",
+  "icon": "images/editor-icon.png",
+  "engines": {
+    "orca": ">=1.4.248"
+  },
+  "execution": "sandboxed-ui",
+  "capabilities": [
+    {
+      "kind": "storage:own"
+    }
+  ],
+  "pluginApi": 1,
+  "contributes": {
+    "newFiles": [
+      {
+        "id": "new-draft",
+        "title": "笺墨新稿 / New draft",
+        "extension": ".txt"
+      }
+    ],
+    "customEditors": [
+      {
+        "id": "clean-txt",
+        "title": "笺墨",
+        "icon": "images/editor-icon.png",
+        "extensions": [
+          ".script.txt",
+          ".txt"
+        ],
+        "entry": "editor.html",
+        "priority": "default",
+        "frame": "isolated"
+      }
+    ]
+  }
+}

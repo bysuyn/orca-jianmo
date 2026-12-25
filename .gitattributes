@@ -1,0 +1,15 @@
+* text=auto
+
+*.js text
+*.css text
+*.html text
+*.json text
+*.md text
+*.svg text
+*.txt text
+
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.gif binary
+*.docx binary
