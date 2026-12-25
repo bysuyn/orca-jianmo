@@ -123,5 +123,5 @@ orca plugin logs local.clean-txt-reader
 
 ## 兼容性注意事项
 
-- 当前显示名为中文「笺墨」、英文「Orca Jianmo」，公开仓库为 `suyn231-sudo/orca-jianmo`。修改显示名时，需要同步更新 `orca-plugin.json`（`name` 与 `contributes` 中面向用户的标题）、`editor.html` 的 `<title>`、`lang.js` 中的品牌名、README 与 LICENSE 等文档；但**不要修改**插件 `id`（`clean-txt-reader`，修改会被 Orca 视为另一个插件）、`.jianmo.json`、`jianmo/1`、`orca-txt-notes/1`、`jianmo:wordWrap`。这些是数据兼容标识，与显示名解耦。
+- 当前显示名为中文「笺墨」、英文「Orca Jianmo」，公开仓库为 `bysuyn/orca-jianmo`。修改显示名时，需要同步更新 `orca-plugin.json`（`name` 与 `contributes` 中面向用户的标题）、`editor.html` 的 `<title>`、`lang.js` 中的品牌名、README 与 LICENSE 等文档；但**不要修改**插件 `id`（`clean-txt-reader`，修改会被 Orca 视为另一个插件）、`.jianmo.json`、`jianmo/1`、`orca-txt-notes/1`、`jianmo:wordWrap`。这些是数据兼容标识，与显示名解耦。
 - 修改后重新运行 `orca plugin validate .` 与 `orca plugin inspect .`，并确认稿件、配套文件、截图中的真实内容与本地路径未进入仓库。

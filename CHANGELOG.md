@@ -43,7 +43,7 @@
 
 ## 开源首发整理
 
-- 项目名称确定为「笺墨」（英文 Orca Jianmo），公开仓库为 `suyn231-sudo/orca-jianmo`；代码采用 MIT 许可证，版权署名 Suyn。
+- 项目名称确定为「笺墨」（英文 Orca Jianmo），公开仓库为 `bysuyn/orca-jianmo`；代码采用 MIT 许可证，版权署名 Suyn。
 - 清理内部版本说明与本机信息，重写公开 README，补充许可证、格式说明、开发文档与示例。
 - 去除图标 PNG 中的生成时间等元数据块；图标注释中的旧内部名称改为通用说明。
 - 内部格式标识 `jianmo/1`、`.jianmo.json` 与 `jianmo:wordWrap` 为兼容已保存稿件与偏好而保留，不随显示名变化。

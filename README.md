@@ -3,7 +3,7 @@
 > 在 Orca 中使用的本地纯文本（TXT）写稿、排版与审稿标注编辑器。界面中文为主，随 Orca 语言在简体中文与英文之间切换。
 
 - 当前版本：`1.8.9`
-- 仓库：<https://github.com/suyn231-sudo/orca-jianmo>
+- 仓库：<https://github.com/bysuyn/orca-jianmo>
 - 作者：Suyn
 - 运行环境：Orca `>= 1.4.248`（`pluginApi: 1`）
 - 执行方式：`sandboxed-ui`（沙箱 UI）
@@ -64,14 +64,14 @@ orca plugin list
 
 ### 方式二：从 GitHub 仓库安装
 
-仓库位于 <https://github.com/suyn231-sudo/orca-jianmo>，可直接用 `owner/repo` 形式安装，或先克隆后按方式一校验：
+仓库位于 <https://github.com/bysuyn/orca-jianmo>，可直接用 `owner/repo` 形式安装，或先克隆后按方式一校验：
 
 ```bash
 # 直接安装（首次会要求按提示批准）
-orca plugin install suyn231-sudo/orca-jianmo --approve <fingerprint>
+orca plugin install bysuyn/orca-jianmo --approve <fingerprint>
 
 # 或克隆到本地后按方式一安装
-git clone https://github.com/suyn231-sudo/orca-jianmo.git
+git clone https://github.com/bysuyn/orca-jianmo.git
 orca plugin validate "orca-jianmo"
 orca plugin inspect "orca-jianmo"
 orca plugin install "orca-jianmo" --approve <fingerprint>
@@ -249,7 +249,7 @@ A：不行。`editor.html` 依赖 Orca 注入的文档、文件与存储 API；�
 - **本地偏好**：自动换行偏好保存在插件自有存储 `wordWrap`，并写入当前窗口的 `localStorage`（键 `jianmo:wordWrap`）作为回退；不包含任何稿件内容。
 - **敏感数据提醒**：`.jianmo.json` 含原文摘引、批注与链接目标，请与稿件同等保管；不要将真实稿件、配套文件或导出的 `.docx` 提交到本仓库（`.gitignore` 已排除常见稿件/配套文件/凭据文件，但仍请提交前自行检查）。
 - **第三方依赖**：Quill 2.0.3（BSD-3-Clause）与 Lucide Static 0.468.0（ISC，部分图标源自 Feather，MIT）均打包在 `vendor/` 并附带许可声明；本地自绘图标与 Lucide 图标同风格。为适配 Orca 的内容安全策略（CSP），打包的 Quill 将 webpack 全局对象回退替换为 `globalThis`；打包代码中不含 `eval` 或 `new Function`。
-- **问题报告**：请通过 [GitHub Issues](https://github.com/suyn231-sudo/orca-jianmo/issues) 或 [Security Advisories](https://github.com/suyn231-sudo/orca-jianmo/security/advisories/new) 报告问题；提交日志或截图前请注意打码稿件内容与本地路径。
+- **问题报告**：请通过 [GitHub Issues](https://github.com/bysuyn/orca-jianmo/issues) 或 [Security Advisories](https://github.com/bysuyn/orca-jianmo/security/advisories/new) 报告问题；提交日志或截图前请注意打码稿件内容与本地路径。
 
 ## 依赖与第三方许可
 
@@ -301,4 +301,4 @@ A：不行。`editor.html` 依赖 Orca 注入的文档、文件与存储 API；�
 - **Permissions**: `execution: sandboxed-ui`; the only capability requested is `storage:own` (used for the `wordWrap` preference). Documents are read and written only through Orca's document session and save dialogs; no filesystem scanning, telemetry, or remote code.
 - **Privacy**: No network access, no analytics, no accounts or keys. Companion files contain quoted text, comments and link targets, so treat them as sensitive as the draft itself and never commit real drafts or sidecars.
 - **License**: MIT for project code; third-party notices (Quill 2.0.3 BSD-3-Clause, Lucide Static 0.468.0 ISC) are included under `vendor/`.
-- **Version**: `1.8.9`. Repository: <https://github.com/suyn231-sudo/orca-jianmo>. See `CHANGELOG.md` and `docs/` for details.
+- **Version**: `1.8.9`. Repository: <https://github.com/bysuyn/orca-jianmo>. See `CHANGELOG.md` and `docs/` for details.
