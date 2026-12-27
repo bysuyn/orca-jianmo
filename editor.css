@@ -710,6 +710,7 @@ input {
 .ql-container {
   flex: 1;
   min-width: 0;
+  min-height: 0;
   height: auto;
   font: 12pt/1.75 "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei UI", system-ui, sans-serif;
 }
@@ -787,6 +788,42 @@ input {
 
 .ql-editor.annotate {
   cursor: crosshair;
+}
+
+.ql-editor::highlight(jianmo-note) {
+  background-color: light-dark(#d9ecff, #204872);
+  color: light-dark(#103f70, #e0f0ff);
+  text-decoration: underline solid light-dark(#397ed0, #89c4ff) 1.5px;
+}
+.note-clip {
+  position: absolute;
+  inset: 0 auto auto 0;
+  overflow: clip;
+  pointer-events: none;
+  user-select: none;
+}
+.note-clip button {
+  position: absolute;
+  pointer-events: auto;
+  display: block;
+  width: max-content;
+  max-width: 100%;
+  height: auto;
+  min-height: 0;
+  padding: 2px 8px;
+  border: 1px solid var(--green-border);
+  border-radius: 7px;
+  background: var(--green-soft);
+  color: var(--green-deep);
+  font: 500 13px/19px "Microsoft YaHei UI", system-ui, sans-serif;
+  text-align: start;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  cursor: pointer;
+}
+.note-clip button:hover, .note-clip button:focus-visible, article.editing {
+  border-color: var(--green);
+  background: var(--green-mist);
 }
 
 /* Annotation drawer */
@@ -889,6 +926,8 @@ article p {
 /* Footer status bar */
 footer {
   display: flex;
+  flex-wrap: wrap;
+  flex: none;
   align-items: center;
   gap: 10px;
   padding: 4px 14px;
@@ -902,6 +941,8 @@ footer {
 }
 
 #count {
+  white-space: normal;
+  overflow-wrap: anywhere;
   font-variant-numeric: tabular-nums;
 }
 
@@ -919,8 +960,8 @@ footer {
 
 #status {
   margin-inline-start: auto;
-  overflow: hidden;
-  text-overflow: ellipsis;
+  white-space: normal;
+  overflow-wrap: anywhere;
 }
 
 /* Responsive compact sizing without ever wrapping topbar to a second row */

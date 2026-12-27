@@ -58,6 +58,7 @@
     </header>
 
     <div class="pop brand-pop" id="brandMenu" role="menu" hidden>
+      <button type="button" role="menuitem" class="brand-item" id="copyDraft" data-text="saveCopy"></button>
       <button type="button" role="menuitem" class="brand-item primary-item" id="loadStyles" data-key="open">
         <span class="item-badge" aria-hidden="true"><i style="--ico:url('./vendor/icons/folder-open.svg')"></i></span>
         <span class="item-copy"><span class="item-title" data-text="open"></span></span>
@@ -115,8 +116,10 @@
     </div>
 
     <footer>
+      <span id="kind" hidden data-text="manuscript"></span>
       <span id="count"></span>
       <span id="dirty"></span>
+      <button type="button" class="pill-btn" id="syncNotes" data-text="syncNotes" hidden></button>
       <span id="status" role="status"></span>
     </footer>
     <input hidden id="sidecar" type="file" accept=".json">

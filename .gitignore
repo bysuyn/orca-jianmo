@@ -14,6 +14,7 @@ coverage/
 
 # Local user drafts, companion data and exports (never commit real manuscripts)
 *.jianmo.json
+*.jianmo.txt
 *.notes.json
 *.script.txt
 *.docx
@@ -22,8 +23,9 @@ coverage/
 drafts/
 private/
 
-# The synthetic example sidecar is safe to track
+# The synthetic example files are safe to track
 !examples/*.jianmo.json
+!examples/*.jianmo.txt
 
 # Credentials and local environment files
 .env

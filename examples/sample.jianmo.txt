@@ -1,0 +1,8 @@
+【笺墨稿｜jianmo/2】
+【标题】笺墨单文件示例
+【正文】
+第一段用来演示标题、章节与小标题的字号排版。
+【画面：展示工具栏】
+第二段用来演示文字颜色、背景高亮与黄色备注。
+第三段用来演示划词批注、查找替换、列表与自动换行。（此处为口播停顿）
+【笺墨排版】{"check":"108-bb18e6de","ranges":[{"pos":4,"len":7,"attrs":{"size":"24pt","bold":true}},{"pos":12,"len":4,"attrs":{"size":"16pt","bold":true,"color":"#10615c"}},{"pos":17,"len":3,"attrs":{"bold":true}},{"pos":58,"len":4,"attrs":{"color":"#dc2626"}},{"pos":63,"len":4,"attrs":{"background":"#fef08a"}},{"pos":68,"len":4,"attrs":{"background":"#fef08a"}},{"pos":81,"len":4,"attrs":{"bold":true}}],"notes":[{"start":68,"quote":"黄色备注","note":"示例批注：黄色底纹用于标出重点词句。"},{"start":81,"quote":"划词批注","note":"示例批注：点击正文中的绿色批注可修改或删除。"}]}
