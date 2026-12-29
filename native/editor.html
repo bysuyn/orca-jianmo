@@ -1,0 +1,127 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>笺墨</title>
+  <link rel="stylesheet" href="./vendor/quill.core.css">
+  <link rel="stylesheet" href="./editor.css">
+</head>
+<body>
+  <main>
+    <header class="topbar" id="topbar" role="toolbar" aria-label="Toolbar">
+      <button type="button" class="brand" id="brandBadge" aria-haspopup="menu" aria-controls="brandMenu" aria-expanded="false">
+        <i style="--ico:url('./vendor/icons/feather.svg')" aria-hidden="true"></i>
+        <span id="brand" class="brand-name"></span>
+        <i class="brand-chev" style="--ico:url('./vendor/icons/chevron-down.svg')" aria-hidden="true"></i>
+      </button>
+      <div class="tools" role="group" aria-label="Formatting">
+        <div class="group">
+          <button type="button" id="undo" data-key="undo">↶</button>
+          <button type="button" id="redo" data-key="redo">↷</button>
+        </div>
+        <label class="size-pill" id="sizeWrap">
+          <select id="size" data-key="size">
+            <option value="">12 pt</option>
+            <option value="10pt">10 pt</option>
+            <option value="14pt">14 pt</option>
+            <option value="16pt">16 pt</option>
+            <option value="18pt">18 pt</option>
+            <option value="24pt">24 pt</option>
+            <option value="32pt">32 pt</option>
+          </select>
+          <i class="chev" style="--ico:url('./vendor/icons/chevron-down.svg')" aria-hidden="true"></i>
+        </label>
+        <div class="group">
+          <button type="button" id="bold" data-key="bold"><i style="--ico:url('./vendor/icons/bold.svg')"></i></button>
+          <button type="button" id="italic" data-key="italic"><i style="--ico:url('./vendor/icons/italic.svg')"></i></button>
+          <button type="button" id="strike" data-key="strike"><i style="--ico:url('./vendor/icons/strikethrough.svg')"></i></button>
+          <button type="button" class="color-btn" id="color" data-key="color" aria-haspopup="dialog" aria-controls="colorMenu" aria-expanded="false"><i style="--ico:url('./vendor/icons/font-color.svg')"></i><span class="color-swatch" id="colorSwatch" aria-hidden="true"></span></button>
+          <button type="button" class="color-btn" id="background" data-key="background" aria-haspopup="dialog" aria-controls="colorMenu" aria-expanded="false"><i style="--ico:url('./vendor/icons/highlight.svg')"></i><span class="color-swatch" id="backgroundSwatch" aria-hidden="true"></span></button>
+          <button type="button" id="link" data-key="link"><i style="--ico:url('./vendor/icons/link.svg')"></i></button>
+          <button type="button" id="clear" data-key="clear"><i style="--ico:url('./vendor/icons/remove-formatting.svg')"></i></button>
+        </div>
+        <div class="group">
+          <button type="button" id="firstline" data-key="indent" aria-pressed="false"><i style="--ico:url('./vendor/icons/first-line-indent.svg')"></i></button>
+          <button type="button" id="bullet" data-key="bullet"><i style="--ico:url('./vendor/icons/list.svg')"></i></button>
+          <button type="button" id="ordered" data-key="ordered"><i style="--ico:url('./vendor/icons/list-ordered.svg')"></i></button>
+          <button type="button" id="wrap" data-key="wrap"><i style="--ico:url('./vendor/icons/wrap-text.svg')"></i></button>
+        </div>
+        <div class="group">
+          <button type="button" id="find" data-key="find"><i style="--ico:url('./vendor/icons/search.svg')"></i></button>
+          <button type="button" id="annotate" data-key="annotate"><i style="--ico:url('./vendor/icons/message-square-plus.svg')"></i></button>
+          <button type="button" id="sidebar" data-key="sidebar"><i style="--ico:url('./vendor/icons/panel-right-open.svg')"></i></button>
+        </div>
+      </div>
+      <div class="actions">
+        <button type="button" class="primary" id="saveStyles" data-key="saveStyles">
+          <i style="--ico:url('./vendor/icons/save.svg')" aria-hidden="true"></i>
+          <span data-text="nativeSave"></span>
+        </button>
+      </div>
+    </header>
+
+    <div class="pop brand-pop" id="brandMenu" role="menu" hidden>
+      <div class="brand-section" data-text="export" role="presentation"></div>
+      <button type="button" role="menuitem" class="brand-item" id="word">
+        <span class="item-badge" aria-hidden="true"><i style="--ico:url('./vendor/icons/word-doc.svg')"></i></span>
+        <span class="item-copy"><span class="item-title" data-text="word"></span></span>
+      </button>
+      <button type="button" role="menuitem" class="brand-item" id="txt">
+        <span class="item-badge" aria-hidden="true"><i style="--ico:url('./vendor/icons/file-text.svg')"></i></span>
+        <span class="item-copy"><span class="item-title" data-text="txt"></span></span>
+      </button>
+    </div>
+
+    <div class="pop color-pop" id="colorMenu" role="dialog" hidden>
+      <div class="swatches" id="colorSwatches" role="group"></div>
+      <input type="color" id="colorInput" class="color-input" value="#2e856e" tabindex="-1" aria-hidden="true">
+    </div>
+
+    <section id="findbar" class="subbar" hidden>
+      <input id="query" data-ph="query">
+      <input id="replaceText" data-ph="replaceText">
+      <div class="group">
+        <button type="button" id="prev" data-key="prev"><i style="--ico:url('./vendor/icons/chevron-up.svg')"></i></button>
+        <button type="button" id="next" data-key="next"><i style="--ico:url('./vendor/icons/chevron-down.svg')"></i></button>
+      </div>
+      <button type="button" class="pill-btn" id="replace" data-text="replace"></button>
+      <button type="button" class="pill-btn" id="all" data-text="all"></button>
+    </section>
+
+    <section id="linkbar" class="subbar" hidden>
+      <input type="url" id="url" data-ph="url">
+      <button type="button" class="pill-btn accent" id="applyLink" data-text="apply"></button>
+      <button type="button" class="icon-pill" id="cancelLink" data-key="cancel"><i style="--ico:url('./vendor/icons/x.svg')"></i></button>
+    </section>
+
+    <div class="work">
+      <div id="editor"></div>
+      <aside id="drawer" hidden>
+        <div class="sidehead">
+          <h2 data-text="notes"></h2>
+          <button type="button" class="icon-pill" id="hide" data-key="hide"><i style="--ico:url('./vendor/icons/panel-right-close.svg')"></i></button>
+        </div>
+        <div id="compose" hidden>
+          <blockquote id="quote"></blockquote>
+          <textarea id="note" data-ph="comment" maxlength="2000"></textarea>
+          <div class="compose-actions">
+            <button type="button" class="pill-btn accent" id="add" data-text="add"></button>
+            <button type="button" class="icon-pill" id="cancelNote" data-key="cancel"><i style="--ico:url('./vendor/icons/x.svg')"></i></button>
+          </div>
+        </div>
+        <div id="cards"></div>
+      </aside>
+    </div>
+
+    <footer>
+      <span id="kind" hidden data-text="manuscript"></span>
+      <span id="count"></span>
+      <span id="dirty"></span>
+      <span id="status" role="status"></span>
+    </footer>
+  </main>
+  <script src="./vendor/quill.js"></script>
+  <script type="module" src="./editor.js"></script>
+</body>
+</html>

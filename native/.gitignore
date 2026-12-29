@@ -1,0 +1,36 @@
+# OS and editor files
+.DS_Store
+Thumbs.db
+desktop.ini
+.idea/
+.vscode/
+*.swp
+*.swo
+
+# Dependencies and build output (the plugin has no runtime build step)
+node_modules/
+dist/
+coverage/
+
+# Local user drafts, companion data and exports (never commit real manuscripts)
+*.jianmo.json
+*.jianmo.txt
+*.notes.json
+*.script.txt
+*.docx
+*.log
+*.tmp
+drafts/
+private/
+
+# The synthetic example files are safe to track
+!examples/*.jianmo.json
+!examples/*.jianmo.txt
+
+# Credentials and local environment files
+.env
+.env.*
+*.pem
+*.key
+secrets/
+secrets.*

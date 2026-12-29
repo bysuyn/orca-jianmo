@@ -1,0 +1,40 @@
+{
+  "manifestVersion": 2,
+  "id": "jianmo-native",
+  "name": "笺墨 · 原生稿",
+  "version": "2.0.2",
+  "description": "可交接的 .jianmo 单文件稿",
+  "icon": "images/editor-icon.png",
+  "engines": {
+    "orca": ">=1.4.248"
+  },
+  "execution": "sandboxed-ui",
+  "capabilities": [
+    {
+      "kind": "storage:own"
+    }
+  ],
+  "pluginApi": 1,
+  "contributes": {
+    "newFiles": [
+      {
+        "id": "new-jianmo",
+        "title": "新建笺墨原生稿",
+        "extension": ".jianmo"
+      }
+    ],
+    "customEditors": [
+      {
+        "id": "jianmo",
+        "title": "笺墨",
+        "icon": "images/editor-icon.png",
+        "extensions": [
+          ".jianmo"
+        ],
+        "entry": "editor.html",
+        "priority": "default",
+        "frame": "isolated"
+      }
+    ]
+  }
+}

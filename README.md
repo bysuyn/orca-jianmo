@@ -1,5 +1,36 @@
 # 笺墨 · Orca Jianmo
 
+> **原生版 2.0.2：官方原版 Orca 请用 Ctrl+S 保存。单击「保存」依赖另行适配的 Orca。** 原版中的「提交修改」只把内容交给编辑器，不保证写回文件。本仓库只发布插件，不提供修改版 Orca。
+
+| 你要打开的稿件 | 下载与源码 | 修改保存在哪里 |
+| --- | --- | --- |
+| `.jianmo` | [原生版 2.0.2 安装包](https://github.com/bysuyn/orca-jianmo/releases/download/native-v2.0.2/orca-jianmo-native-2.0.2.zip) · [源码](./native/) | 确认批注后，点正文按 **Ctrl+S**，由 Orca 写回当前可写文件 |
+| `.txt`、`.jianmo.txt` | [TXT 兼容版 1.9.0](https://github.com/bysuyn/orca-jianmo/releases/tag/v1.9.0) · 仓库根目录 | 旧单稿 `.jianmo.txt` 的编辑保存在插件本机存储；普通 TXT 的排版与批注使用配套文件 |
+
+## 原生版 2.0.2：一份文件交稿
+
+1. 下载上表中的原生版 ZIP，解压到空文件夹。也可以从源码中单独选取 `native/`。**不要选整个仓库**，根目录是另一个插件。两版可共存，原生版不会替换 TXT 版。
+2. 在含原生版 `orca-plugin.json` 的目录运行以下命令。确认名称为「笺墨 · 原生稿」、版本为 2.0.2、仅申请 `storage:own`（自动换行偏好）后，按 Orca 提示核对并批准指纹。插件使用沙箱 UI，清单要求 Orca ≥ 1.4.248。
+
+```sh
+orca plugin validate .
+orca plugin inspect .
+orca plugin install .
+```
+
+3. 新建「笺墨原生稿」，或打开工作区内的可写 `.jianmo` 文件。正文、字号、颜色、加粗、行内批注和锚点都在同一文件里。选中文字写批注，点「添加」或「更新批注」确认。改字后可用工具栏撤销、重做，批注范围会跟随正文恢复。
+4. 完成输入法选词，点回正文，直接按 **Ctrl+S**（macOS 用 Cmd+S），无需先点「提交修改」。检查标签上的未保存圆点是否消失。如仍有圆点、只读、冲突或失败提示，请保留当前页，核对文件路径和版本。协作时双方要打开同一路径；附件副本不会同步回原件。
+
+**从旧稿迁移：** 先在 TXT 版中确认看到的是最新内容，再「导出笺墨副本」。保留原件，把导出副本的 `.jianmo.txt` 后缀改成 `.jianmo` 后打开。可用仓库里的[旧格式示例](./examples/sample.jianmo.txt)的副本试读。普通 TXT 不能直接改名；有配套文件的稿件须先在 TXT 版载入批注与格式。原生版导出的 Word 和纯文本不含批注，交接时请发原生稿。
+
+**验证范围：** 在 Windows 隔离的 Orca 1.4.326 桌面副本中，按原版保存流程验证了 Ctrl+S 写回；单击写回只在另行适配的测试宿主中验证。自动化输入不代表所有平台或物理键盘均已实测。详见[原生版发布说明](https://github.com/bysuyn/orca-jianmo/releases/tag/native-v2.0.2)。
+
+---
+
+## TXT 兼容版 1.9.0
+
+以下功能、安装及开发说明仅针对仓库根目录的 TXT 插件。
+
 > 在 Orca 中使用的本地写稿、排版与审稿标注编辑器，支持传统 TXT + 配套 JSON，以及单文件 `.jianmo.txt` 稿件。界面中文为主，随 Orca 语言在简体中文与英文之间切换。
 
 - 当前版本：`1.9.0`
@@ -70,15 +101,12 @@ orca plugin list
 
 ### 方式二：从 GitHub 仓库安装
 
-仓库位于 <https://github.com/bysuyn/orca-jianmo>。存在版本标签时，Orca 默认安装最新版本标签（当前为 `v1.9.0`），也可显式指定版本：
+安装 TXT 兼容版时，建议显式指定 `v1.9.0`：
 
 ```bash
-# 直接安装最新版本标签（首次会要求按提示批准）
-orca plugin install bysuyn/orca-jianmo --approve <fingerprint>
-
-# 或指定 v1.9.0，或下载 Release 附件/克隆后按方式一安装
+# 指定 v1.9.0，或下载对应 Release 附件/克隆后按方式一安装
 orca plugin install bysuyn/orca-jianmo@v1.9.0 --approve <fingerprint>
-git clone https://github.com/bysuyn/orca-jianmo.git
+git clone --branch v1.9.0 https://github.com/bysuyn/orca-jianmo.git
 orca plugin validate "orca-jianmo"
 orca plugin inspect "orca-jianmo"
 orca plugin install "orca-jianmo" --approve <fingerprint>
